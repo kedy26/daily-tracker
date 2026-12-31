@@ -1,19 +1,31 @@
-# Daily tracker
+# Big rocks planner
 
-A small web page for tracking four areas each day: work, learning, health and family.
-Tap an area to mark it done, add a note, and watch the week fill up.
+A weekly planner and tracker, based on ideas from Stephen R. Covey's book *The 7 Habits of Highly Effective People*.
+It is a personal project and is not connected to or endorsed by FranklinCovey.
 
-Your entries are saved only in your own browser. They never go into this repository.
+**Live page:** https://kedy26.github.io/daily-tracker/
+
+## How to use it
+
+1. **Mission:** write what you want to be and contribute, and name up to seven roles you play.
+2. **Week:** choose one or two big rocks for each role, give each a day, then fit small tasks around them.
+3. **Priorities:** sort tasks by whether they are important or only urgent.
+4. **Renew yourself:** each day, mark what you did for body, mind, heart and spirit.
+5. **Review:** at the end of the week, see what you finished, score the habits and plan the next week.
+
+Your plan is saved only in your own browser. It never goes into this repository.
+Use "Save to a file" and "Open a file" on the Mission page to back it up or move it to another device.
+Keep that file out of this repository, because the repository is public.
 
 ## What each file does
 
 | File | Purpose |
 | --- | --- |
-| `site/index.html` | What is on the page |
+| `site/index.html` | The frame of the page |
 | `site/style.css` | How it looks |
-| `site/tracker.js` | The rules, such as how a streak is counted |
-| `site/app.js` | Connects the rules to the buttons on the page |
-| `tests/tracker.test.js` | Checks that the rules are right |
+| `site/planner.js` | The rules, such as which week a day belongs to |
+| `site/app.js` | Draws the pages and connects the buttons to the rules |
+| `tests/planner.test.js` | Checks that the rules are right |
 | `.github/workflows/deploy.yml` | Tells GitHub Actions to test the code and put it online |
 
 ## How a change goes live
