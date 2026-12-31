@@ -3,33 +3,64 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Daily tracker</title>
-<meta name="claude:search" content="A daily habit tracker for five areas: work, learning, health, family and money. Tap a coloured tile to mark an area done, add a short note, move between days and see the week as a coloured grid with a day streak. Entries stay in the browser.">
+<title>Big rocks planner</title>
+<meta name="claude:search" content="A weekly planner and tracker based on the ideas in The 7 Habits of Highly Effective People. Write a personal mission, name your roles, choose a few big rocks for each, place them in the week, sort tasks by urgent and important, track renewal and review the week. A jar fills with coloured stones as big rocks get done. Entries stay in the browser.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
-  <h1>Daily tracker</h1>
-  <p id="streak" role="status"></p>
+  <div id="top">
+    <h1>Big rocks planner</h1>
+    <nav id="tabs" aria-label="Pages">
+      <a href="#week">Week</a>
+      <a href="#priorities">Priorities</a>
+      <a href="#mission">Mission</a>
+      <a href="#review">Review</a>
+    </nav>
+  </div>
+  <p id="motto"></p>
 </header>
 
 <main>
-  <nav aria-label="Choose a day">
-    <button id="prev" type="button" aria-label="Previous day">&larr;</button>
-    <button id="next" type="button" aria-label="Next day">&rarr;</button>
-    <h2 id="day"></h2>
-    <button id="today" type="button">Go to today</button>
-  </nav>
-
-  <section id="tiles" aria-label="Areas for this day"></section>
-
-  <section id="week" aria-label="The week up to this day"></section>
-
-  <p id="saved">Your entries are saved only in this browser, on this device. Clearing your browser data deletes them.</p>
+  <div id="weeknav">
+    <button type="button" data-act="week" data-step="-7" aria-label="Previous week">&larr;</button>
+    <button type="button" data-act="week" data-step="7" aria-label="Next week">&rarr;</button>
+    <h2 id="weekname"></h2>
+    <button type="button" data-act="thisweek" id="thisweek">Go to this week</button>
+  </div>
+  <div id="view"></div>
 </main>
 
-<script src="tracker.js"></script>
+<footer>
+  <p id="saved">Your plan is saved only in this browser, on this device. Clearing your browser data deletes it, so save a backup file from the Mission page now and then.</p>
+  <p>Based on ideas from Stephen R. Covey's book The 7 Habits of Highly Effective People, described in our own words. This is a personal project, not connected to or endorsed by FranklinCovey.</p>
+</footer>
+
+<div id="toast" role="status" hidden></div>
+
+<dialog id="editor" aria-label="Edit item">
+  <form id="editform">
+    <label>What is it?<input id="e-title" maxlength="200" required autocomplete="off"></label>
+    <label>Role<select id="e-role"></select></label>
+    <label>When<select id="e-day"></select></label>
+    <label class="check"><input type="checkbox" id="e-rock"> Big rock for the week</label>
+    <label>Priority<select id="e-quad">
+      <option value="unsorted">Not sorted yet</option>
+      <option value="now">Do now: important and urgent</option>
+      <option value="protect">Protect time: important, not urgent</option>
+      <option value="limit">Limit: urgent, not important</option>
+      <option value="drop">Drop: neither</option>
+    </select></label>
+    <div class="row">
+      <button class="main">Save</button>
+      <button type="button" data-act="closeeditor">Cancel</button>
+      <button type="button" data-act="delete">Delete</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="planner.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
