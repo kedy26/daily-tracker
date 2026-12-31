@@ -25,7 +25,7 @@ function save(area, change) {
   }
 }
 
-// Build the four tiles once. draw() then updates them.
+// Build one tile per area. draw() then updates them.
 $("tiles").innerHTML = AREAS.map((area) => `
   <div class="tile" id="tile-${area}" style="--area: var(--${area})">
     <button type="button" id="done-${area}">

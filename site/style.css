@@ -8,6 +8,7 @@
   --learning: #ffc93c;
   --health: #ff7a66;
   --family: #35c9a5;
+  --money: #c08bff;
 }
 :root[data-theme=light] { color-scheme: light; }
 :root[data-theme=dark] { color-scheme: dark; }
@@ -46,8 +47,8 @@ nav button { min-width: 44px; min-height: 44px; padding: 0 14px; border-radius: 
 button:disabled { opacity: .35; cursor: default; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 
-/* The four area tiles. A done tile fills with its own colour. */
-#tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+/* The area tiles. A done tile fills with its own colour. */
+#tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
 .tile { border-radius: 18px; background: var(--empty); overflow: hidden; display: flex; flex-direction: column; }
 .tile.done { background: var(--area); color: #21182b; }
 .tile button { flex: 1; min-height: 150px; padding: 16px; background: none; text-align: left; display: flex; flex-direction: column; justify-content: space-between; }
@@ -73,6 +74,7 @@ button:disabled { opacity: .35; cursor: default; }
 
 @media (max-width: 640px) {
   #tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tile:last-child { grid-column: 1 / -1; }
   .tile button { min-height: 120px; }
   .tile strong { font-size: 22px; }
 }
