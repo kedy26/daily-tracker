@@ -1,0 +1,41 @@
+# GitHub Actions reads this file and does the work below for you.
+name: Test and deploy
+
+# WHEN to run
+on:
+  push:
+    branches: [main]   # every time code lands on main
+  pull_request:        # every time a change is proposed
+  workflow_dispatch:   # when you press "Run workflow" on the Actions tab
+
+permissions:
+  contents: read
+
+# WHAT to run
+jobs:
+  test:
+    runs-on: ubuntu-latest        # a fresh computer that GitHub lends you
+    steps:
+      - uses: actions/checkout@v7 # copy the code onto it
+      - run: node --test          # run every test in the tests folder
+
+  deploy:
+    needs: test                   # only if the tests passed
+    # Only from main, and only once the repository is public
+    if: github.ref == 'refs/heads/main' && !github.event.repository.private
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency: pages            # one deployment at a time
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site              # only this folder goes online
+      - id: deployment
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily tracker</title>
+<meta name="claude:search" content="A daily habit tracker for four areas: work, learning, health and family. Tap a coloured tile to mark an area done, add a short note, move between days and see the week as a coloured grid with a day streak. Entries stay in the browser.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Daily tracker</h1>
+  <p id="streak" role="status"></p>
+</header>
+
+<main>
+  <nav aria-label="Choose a day">
+    <button id="prev" type="button" aria-label="Previous day">&larr;</button>
+    <button id="next" type="button" aria-label="Next day">&rarr;</button>
+    <h2 id="day"></h2>
+    <button id="today" type="button">Go to today</button>
+  </nav>
+
+  <section id="tiles" aria-label="Areas for this day"></section>
+
+  <section id="week" aria-label="The week up to this day"></section>
+
+  <p id="saved">Your entries are saved only in this browser, on this device. Clearing your browser data deletes them.</p>
+</main>
+
+<script src="tracker.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
