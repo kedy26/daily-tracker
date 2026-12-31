@@ -3,7 +3,7 @@
 // Entries look like this:
 // { "2027-01-05": { work: { done: true, note: "Sent the proposal" } } }
 
-const AREAS = ["work", "learning", "health", "family"];
+const AREAS = ["work", "learning", "health", "family", "money"];
 
 // A Date becomes "2027-01-05", using the local calendar day.
 function dateKey(date) {

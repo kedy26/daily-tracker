@@ -1,6 +1,6 @@
 # Daily tracker
 
-A small web page for tracking four areas each day: work, learning, health and family.
+A small web page for tracking five areas each day: work, learning, health, family and money.
 Tap an area to mark it done, add a note, and watch the week fill up.
 
 Your entries are saved only in your own browser. They never go into this repository.

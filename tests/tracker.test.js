@@ -1,7 +1,7 @@
 // Run these with: node --test
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { dateKey, shiftDay, lastSevenDays, getArea, setArea, streak } = require("../site/tracker.js");
+const { AREAS, dateKey, shiftDay, lastSevenDays, getArea, setArea, streak } = require("../site/tracker.js");
 
 const done = { work: { done: true, note: "" } };
 
@@ -41,4 +41,11 @@ test("an empty today does not break yesterday's streak", () => {
 
 test("a note without a done mark does not count towards the streak", () => {
   assert.equal(streak({ "2027-01-05": { work: { done: false, note: "Later" } } }, "2027-01-05"), 0);
+});
+
+test("money is an area, and days saved before it existed still work", () => {
+  assert.ok(AREAS.includes("money"));
+  assert.deepEqual(getArea({ "2027-01-05": done }, "2027-01-05", "money"), { done: false, note: "" });
+  const entries = setArea({ "2027-01-04": done }, "2027-01-05", "money", { done: true });
+  assert.equal(streak(entries, "2027-01-05"), 2);
 });
